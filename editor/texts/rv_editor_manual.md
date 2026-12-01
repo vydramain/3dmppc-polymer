@@ -28,6 +28,8 @@ To open a project, choose Project > Open Project… or Open Project in the catal
 
 To start a new game, choose Project > New Project…, pick a template (Demo (C++) or Demo (Lua)), give a Name and a Disc ID, choose the Directory and press Create Project. Reset clears the form.
 
+To leave the current project, choose Project > Close Project. Closing, opening another project, creating a project or quitting can open the unsaved changes review. Check the listed documents before choosing whether to save or discard their edits. Cancel returns to the current project.
+
 The editor never opens a modal window. A form, a question or a setting is a page next to the Toolchest, a tab in a tile or an area inside a pane.
 
 ## Build and run
@@ -65,6 +67,8 @@ disc.toml:11: error: pattern 'assets/snd/*.wave' matched no files under '.' [dis
 Read it from left to right. disc.toml:11 is the file and the line. error means the build is refused; a warning would not stop it. The text says what is wrong: the pattern matches nothing. The brackets name the rule, disc-toml-patterns, and the key, [assets] files.
 
 To fix it, edit that line of disc.toml so the pattern matches real files, for example assets/snd/*.wav, or add the files it should find. Press Ctrl+S, then Ctrl+B. The row leaves Inspector Report when the inspector runs again and finds nothing.
+
+For a project from an older PDK, check the scene files listed in Inspector Report. If a finding names old object keys such as kind or position, move the object data into the scene's component blocks and save. Use Scene to check the edited scene, then build and run the project to check that it still behaves as expected.
 
 Compiler errors and warnings from the build are in Inspector Report too, with the source build. The whole output is in Build Log.
 
@@ -119,6 +123,14 @@ Export. The tile has four framed blocks.
 - Web Tools. Always shown, in the same place for every kind. For Disc and Bundle it is dimmed and says that the kind needs no web tools. For Web it says Installed. or says that Emscripten is not installed, needed once per user (about 400 MB), and offers Install Web Support. The step strip shows the install.
 - Output. The destination directory. Each kind has its own default under the project, export/mppcdisc, export/bundle and export/web, and the tile remembers the path you typed for each kind until the project closes. An export replaces only an empty directory or one an earlier export made, which holds the mark file .mppcexport. It never replaces another directory, and it refuses the project itself or a directory that contains it; choose another path then. Export starts it and Cancel stops it.
 - Progress. It keeps its place whatever the state. While an export runs, the step strip shows its steps. At the end the result is DONE with the path, and the button Open Folder for Disc and Bundle or Open in Browser for Web; or it is FAILED with the step and the reason, and the button Show in Inspector Report. Before the first export it says Nothing exported yet. Export keeps no list of past exports.
+
+## On-screen gamepad for Web exports
+
+Open disc.toml from Files in the Code layout. Add a [touch_pad] section, or edit the existing one. Set show to the groups your game needs. For example, show = ["sticks", "face", "menu"] displays the sticks, face buttons and menu buttons.
+
+The available groups are sticks, trackpads, dpad, face, bumpers, triggers, rear, menu and gyro. Add gyro to make the phone's motion sensors available to the game. With no section, all groups are enabled. Use show = [] to disable them all. An unknown group is flagged in Inspector Report.
+
+Save disc.toml, switch to Burn, then choose Web in the Export tile and press Export. Open the exported page in a browser on a phone or tablet and check which controls appear and whether the game responds to them. The Game tile runs the native console, so check the on-screen controls on the exported page.
 
 ## Settings and tools
 

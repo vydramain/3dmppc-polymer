@@ -238,9 +238,9 @@ display larger than any test window, so nothing is clipped.
 
 ## Manual
 
-The complete user manual is built into the editor: Help > Interactive Manual (F1), then
-Reference Manual. Its
-source is in [`texts/rv_editor_manual.md`](texts/rv_editor_manual.md).
+Open Help > Interactive Manual (F1), then Reference Manual. The
+[manual source](texts/rv_editor_manual.md) also covers fixing source errors in
+Inspector Report and configuring the on-screen gamepad for a Web export.
 
 ## Third-party
 

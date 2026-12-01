@@ -25,7 +25,8 @@ puts the tools next to the console in `build-dev/pconsole/`.
 `mppcinspector <disc> [--report PATH]` prints each finding as one line,
 `file:line: error|warning: text [rule, key ...]`, then the count of errors and
 warnings. `--report PATH` also writes the findings to a file (the editor reads
-it for its Problems pane). Exit status: 0 no error findings (warnings allowed),
+it for **Inspector Report**). Edit the source files named in error findings
+and run the check again. Exit status: 0 no error findings (warnings allowed),
 1 error findings, 2 a usage error or a failed run. `mppcburner build` runs it
 before it compiles anything and refuses the build on exit status 1; it looks for
 it in the `--baker` directory when one is given, else next to itself, then on `$PATH`.

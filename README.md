@@ -783,7 +783,9 @@ Before it compiles anything, `build` runs `mppcinspector <disc> [--report PATH]`
 disc directory: it prints each finding as `file:line: error|warning: text [rule, key ...]`
 and exits 0 when there is no error finding, 1 when there are errors (the build is then
 refused) and 2 on a usage error or a failed run. The editor runs it too and shows the
-findings in Problems.
+findings in **Inspector Report**. Open a finding to jump to its source, edit and
+save the file, then build again. See the [editor guide](editor/README.md#manual)
+for the full workflow.
 
 Every PDK tool also prints its progress on stderr as one `<tool>: [plan] ...`
 line, `<tool>: [n/N] <step> <detail>` lines and one `<tool>: [end] ok` or
